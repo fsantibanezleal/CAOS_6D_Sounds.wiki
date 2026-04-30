@@ -1,6 +1,6 @@
 # Audio features
 
-Auralis extracts **22 scalar features per audio frame** plus **2
+Auralis extracts **27 scalar features per audio frame** plus **2
 clip-level scalars**. Frames are 100 ms long with a 50 ms hop, so a
 1 s clip produces 20 frames at 22 050 Hz mono.
 
@@ -114,7 +114,19 @@ $$
 * Excess kurtosis > 0 → peakier-than-Gaussian distribution (a
   formant or fundamental dominates).
 
-## Sub-band energies
+### `spectral_irregularity` — Krimphoff jaggedness
+
+$$
+I_i = \frac{\sum_k \bigl(S_i[k+1] - S_i[k]\bigr)^2}{\sum_k S_i[k]^2}
+$$
+
+(Krimphoff, 1994.) Sum of squared differences between consecutive
+bin amplitudes, normalised by total spectral energy. Reads as "how
+jagged is the amplitude envelope between adjacent bins". High for
+inharmonic / noisy content; low for smooth tonal envelopes where
+adjacent bins have similar magnitudes.
+
+## Sub-band energies (linear)
 
 Per-frame RMS energy in four octave-spaced bands:
 
@@ -128,6 +140,26 @@ Per-frame RMS energy in four octave-spaced bands:
 Useful when the user wants axes that map to "bass-iness" or
 "brightness" robustly to overall volume changes — these are
 *localised* energy measurements rather than global gain.
+
+## Mel-band energies (perceptual)
+
+Four additional bands computed via librosa's mel filterbank (80
+mel bins grouped into 4 equal-width sub-bands), each square-rooted
+to give a per-frame RMS-like value.
+
+| Feature | Approx range (Hz at 22050 Hz sample rate) |
+|---|---:|
+| `mel_band_0` | 0–500 (lowest mel quartile) |
+| `mel_band_1` | 500–1500 |
+| `mel_band_2` | 1500–4000 |
+| `mel_band_3` | 4000–Nyquist |
+
+Why both linear and mel? The linear bands map cleanly to "audible
+Hz", which is intuitive when picking an axis. The mel bands are
+**perceptually uniform** — equal mel distance corresponds to equal
+*pitch perception*, which matches better with how humans interpret
+spectral content. Mel bands typically give cleaner separation
+between mid-range timbres than the linear bands do.
 
 ## Pitch + harmonic content
 

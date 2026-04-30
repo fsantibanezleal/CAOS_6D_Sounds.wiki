@@ -1,28 +1,28 @@
 # Library curation
 
-The 67 clips bundled with Auralis are sourced from public-domain or
+The 82 clips bundled with Auralis are sourced from public-domain or
 permissively-licensed catalogs (Wikimedia Commons, NASA, Internet
 Archive, our own synthetic generators). Each clip is shipped with a
 sidecar `<id>.meta.json` that carries the title, source, license,
 attribution, subcategory and tags.
 
-## What's in the library (release 0.4.0)
+## What's in the library (release 0.7.0)
 
-10 categories, organised with named subcategories where useful:
+10 categories, organised with named subcategories:
 
 | Category | Count | Subcategories present |
 |---|---:|---|
-| `birds` | 12 | songbirds, raptors, waterfowl, tropical, woodpeckers, domestic |
-| `mammals` | 13 | domestic, canids, livestock, wild, marine, primates |
-| `amphibians_reptiles` | 4 | frogs, toads, reptiles, ambient |
-| `insects` | 3 | orthoptera, hemiptera |
+| `birds` | 16 | songbirds, raptors, waterfowl, tropical, woodpeckers, domestic, corvids |
+| `mammals` | 14 | domestic, canids, livestock, wild, marine (+ orca), primates |
+| `amphibians_reptiles` | 9 | frogs (incl. peeper, treefrog), toads (Bufo bufo, B. viridis), reptiles (rattlesnake, gecko, alligator), ambient |
+| `insects` | 4 | orthoptera, hemiptera, hymenoptera (bumblebee, honeybee hive) |
 | `nature` | 3 | weather, water, ambient |
 | `speeches` | 4 | us-historical, historical |
-| `music` | 11 | classical, vintage, vocal, jazz, world, modern, reference |
+| `music` | 13 | classical (incl. flute Allemande), vintage, vocal, jazz, world, modern, reference (incl. violin pizzicato G major) |
 | `space` | 3 | apollo |
-| `mechanical` | 7 | trains, clocks, vehicles, household, office |
+| `mechanical` | 7 | trains, clocks (now with mechanical alarm), vehicles, household, office |
 | `synthetic` | 8 | calibration |
-| **Total** | **67** | |
+| **Total** | **82** | |
 
 Audio assets total ~46 MB. Embedding JSONs (one per clip) total
 ~70 MB. Both are committed to the repo.

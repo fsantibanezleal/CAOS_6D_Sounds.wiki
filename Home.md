@@ -48,16 +48,16 @@ pipeline, the curation choices, or the deployment topology.
 | Storage | Static JSON + audio files committed to the repo |
 | Deployment | systemd + nginx + Let's Encrypt on Hetzner Cloud |
 
-## Live numbers (release 0.6.0)
+## Live numbers (release 0.7.0)
 
 | Metric | Value |
 |---|---|
-| Audio clips bundled | **67** |
+| Audio clips bundled | **82** |
 | Categories | **10** (synthetic, birds, mammals, amphibians/reptiles, insects, nature, speeches, music, space, mechanical) with named subcategories |
-| Per-frame features | **22** |
+| Per-frame features | **27** |
 | Clip-level scalars | 2 (tempo BPM, key) |
 | 6D embedding tracks | **6** (features, PCA, t-SNE, UMAP, Tonnetz, YAMNet) |
-| Render modes | **8** (Spheres, Smoke, Bursts, Constellation, Aurora, Comet, Tube, Galaxy) |
+| Render modes | **9** (Spheres, Smoke, Bursts, Constellation, Aurora, Comet, Tube, Galaxy, Flowfield) |
 | Export formats | PNG snapshot + webm video (canvas.captureStream) |
 | Total audio assets | ~46 MB (each clip ≤ 24 MB) |
 | Total embeddings | ~70 MB (gzipped: ~18 MB) |

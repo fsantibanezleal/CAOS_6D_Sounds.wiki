@@ -209,33 +209,54 @@ Code: [`components/CometTrail.tsx`](https://github.com/fsantibanezleal/CAOS_6D_S
 
 **Look:** streamlined, cinematic, focused.
 
-## Roadmap (not yet implemented)
+### Flowfield (released 0.7.0)
 
-### Tube ribbon
+A swarm of glowing particles advecting along the trail's tangent
+vectors — the most kinetic of the modes.
 
-A single 3D `TubeGeometry` along the trail path; thickness
-modulates with the size axis; colour painted along the tube via
-a per-vertex attribute.
+Each particle in the pool (~240 by default) is **anchored** to a
+specific frame inside the visibility window. On every render tick:
 
-**Look:** solid, geometric, sculptural.
+1. The particle reads the local tangent at its anchor frame (vector
+   from anchor frame to the next).
+2. It blends its current velocity toward that tangent direction
+   (smooth steering, blend factor 0.18 per tick).
+3. It advects: ``position += velocity * dt``.
+4. After ``lifetime`` seconds it respawns with a new anchor inside
+   the current visibility window. Anchor choice uses a stable hash
+   of the particle index so the swarm distributes evenly across
+   the trail without an expensive nearest-neighbour search per
+   particle per frame.
 
-### Galaxy
+User controls:
 
-Each frame seeds a small cluster of static points (no drift, no
-fade) but with random alpha jitter ("twinkle"). Background is
-starfield-like.
+| Control | Range | Effect |
+|---|---|---|
+| Particle count | 32–800 | Density of the swarm |
+| Flow speed | 0.05–1 | Advection speed (world units / second) |
+| Particle lifetime | 0.5–6 s | Time before a particle respawns at a new anchor |
 
-**Look:** cosmic, dense, dreamy.
+Code: [`components/FlowfieldTrail.tsx`](https://github.com/fsantibanezleal/CAOS_6D_Sounds/blob/main/frontend/src/components/FlowfieldTrail.tsx)
+(InstancedMesh of additive billboards, the same gaussian texture +
+ShaderMaterial used by Smoke / Constellation / Comet).
 
-### Flowfield (advanced)
+Per-particle alpha follows a 3-phase envelope: fast fade-in (0–15 %
+of lifetime) → hold (15–70 %) → fade-out (70–100 %). The result
+reads as a continuous wake rather than abrupt spawn-despawn.
 
-Derive a 3D vector field from the trail path (each segment
-contributes its tangent direction in a small neighbourhood).
-Spawn a separate swarm of secondary particles that follow that
-field.
+**Look:** organic, fluid, alive. Different ergonomics from Smoke
+because the particles move *between* frames rather than disperse
+*around* a frame — Flowfield emphasises the *path* of the audio,
+Smoke emphasises each *position*.
 
-**Look:** organic, complex, alive.
-**Cost:** high — needs a separate compute step per frame.
+## Roadmap
+
+The roadmap is empty for the first time since 0.4 — all 9 modes
+the original design called for are shipped. Future work would
+likely focus on **non-trail modes** (e.g. spectrogram-driven 3D
+heatmaps) or on **interactive** modes (drag a slice plane through
+the cloud, click a frame to anchor a still snapshot). Not on the
+schedule today.
 
 ## Architecture for adding a new mode
 

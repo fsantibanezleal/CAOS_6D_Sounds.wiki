@@ -132,6 +132,37 @@ The store persists every viz setting in `localStorage` under
 3. Press **Reset camera** if the new clip's bounding box looks far
    from the centre.
 
+## Make a wake video with Flowfield
+
+Goal: a hypnotic "wake" of coloured particles flowing through a
+musical trail.
+
+1. Pick `music-vivaldi-spring-allegro` or `music-bach-cello-prelude`.
+2. Switch render mode to **Flowfield**.
+3. Bump **Particle count** to ~500 for a denser swarm.
+4. Tune **Flow speed** to ~0.4 — fast enough to read motion, slow
+   enough to enjoy each particle.
+5. Set **Particle lifetime** to 3–4 s so the wake stays visible.
+6. Set **Trail length** to a generous 15+ s so particles have room
+   to flow.
+7. Press **Space** to play, then **Record video**.
+
+Flowfield is the most CPU-intensive mode. If your laptop drops
+below 60 fps with 800 particles, drop to 240 — it still looks great.
+
+## Filter by tag for a focused exploration
+
+Goal: only see clips tagged "songbird" + "domestic".
+
+1. Expand the **Filter by tag** facet in the library left panel.
+2. Click the `songbird` pill — it activates with the accent colour.
+3. Click `domestic` — both are now active (OR semantics).
+4. The library narrows to clips matching either tag.
+5. **Clear** resets the selection.
+
+The tag filter composes with the existing License + Max-duration
+filters and the search box.
+
 ## Reset everything to a clean slate
 
 If your settings look broken, use the browser DevTools (F12) →
