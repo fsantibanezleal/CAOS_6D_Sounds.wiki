@@ -46,7 +46,7 @@ pipeline, the curation choices, or the deployment topology.
 | Storage | Static JSON + audio files committed to the repo |
 | Deployment | systemd + nginx + Let's Encrypt on Hetzner Cloud |
 
-## Live numbers (release 0.4.0)
+## Live numbers (release 0.4.2)
 
 | Metric | Value |
 |---|---|
@@ -55,7 +55,7 @@ pipeline, the curation choices, or the deployment topology.
 | Per-frame features | **22** |
 | Clip-level scalars | 2 (tempo BPM, key) |
 | 6D embedding tracks | **6** (features, PCA, t-SNE, UMAP, Tonnetz, YAMNet) |
-| Render modes | **2** (Spheres, Smoke) |
+| Render modes | **3** (Spheres, Smoke, Bursts) |
 | Total audio assets | ~46 MB (each clip ≤ 24 MB) |
 | Total embeddings | ~70 MB (gzipped: ~18 MB) |
 | Production runtime venv | ~30 MB (no librosa / TF) |

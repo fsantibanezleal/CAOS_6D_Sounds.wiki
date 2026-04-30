@@ -61,30 +61,42 @@ in a single instanced draw call.
 
 **Look:** diffuse, fluid, painterly. Felipe's idea, 2026-04-30.
 
+### Bursts (released 0.4.2)
+
+Each frame draws a tiny explosion of K rays from the centre in
+random unit directions. Ray length scales with the frame's size
+axis times an age-grow factor (older bursts have longer flares).
+Each ray colour-fades from bright at the centre to nearly
+transparent at the tip; bursts persist with overall age-decaying
+alpha. The polyline is **not** drawn in Bursts mode.
+
+User controls (right panel, only visible when Bursts is active):
+
+| Control | Range | Effect |
+|---|---|---|
+| Rays | 4–32 | Number of rays per frame |
+| Size | 0.2–2.0× | Global multiplier on ray length |
+
+Code:
+- [`components/BurstsTrail.tsx`](https://github.com/fsantibanezleal/CAOS_6D_Sounds/blob/main/frontend/src/components/BurstsTrail.tsx)
+  — single `THREE.LineSegments` with `vertexColors + vertexAlphas
+  + AdditiveBlending` and depth-write disabled.
+  ``numFrames * rays * 2`` vertices in one draw call (~70 K
+  vertices for the 67-clip corpus).
+- Static per-ray data (random unit direction + length jitter)
+  seeded with a fixed RNG so a given frame's burst is stable
+  across replays.
+
+**Look:** energetic, explosive, animated. Pairs especially well
+with percussive clips (cricket chirps, drum kicks, alligator
+bellows, woodpecker drumming).
+
+Felipe's third mode idea, 2026-04-30.
+
 ## Roadmap (not yet implemented)
 
 Documented from highest- to lowest-priority based on Felipe's
 expressed preferences.
-
-### Bursts / fireworks (Felipe's idea, 2026-04-30)
-
-Each frame draws a tiny explosion of K rays from the centre in
-random directions. Ray length scales with the frame's amplitude.
-The polyline is replaced by similar burst-rays connecting
-consecutive frames. Old bursts persist with fading alpha (like
-the Smoke trail).
-
-Architecture sketch:
-- `THREE.LineSegments` with per-vertex RGBA for fading.
-- Pre-generate K random unit vectors per frame as a static
-  attribute (RNG seeded so re-renders are stable).
-- Per useFrame: write the segment endpoints + RGBA into the
-  line geometry.
-- Possibly use `MeshLine` or `Line2` from three-stdlib for
-  thicker, more visible flares.
-
-**Look:** energetic, explosive, animated. Pairs especially well
-with percussive clips.
 
 ### Comet
 
