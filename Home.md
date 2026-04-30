@@ -27,8 +27,10 @@ pipeline, the curation choices, or the deployment topology.
 | [Audio features](Audio-Features) | All 22 per-frame features + 2 clip-level scalars, with formulas and intuition |
 | [Embedding methods](Embedding-Methods) | PCA, t-SNE, UMAP, Tonnetz, YAMNet — what each produces and when to pick which |
 | [Tonnetz explained](Tonnetz-Explained) | Deep dive on the tonal-centroid space (Harte et al. 2006) — the only natively-6D embedding |
-| [Render modes](Render-Modes) | Spheres (default), Smoke (additive billboards), and the roadmap (Bursts, Comet, Aurora, ...) |
+| [Render modes](Render-Modes) | All 8 modes: Spheres, Smoke, Bursts, Constellation, Aurora, Comet (default), Tube, Galaxy + roadmap |
 | [Visual mapping](Visual-Mapping) | How the user picks which dimension drives X/Y/Z/color/size, axis ranges, colormaps |
+| [Recording and snapshots](Recording-And-Snapshots) | PNG snapshot + webm video recording from the canvas |
+| [Cookbook](Cookbook) | Practical workflows: pretty starter, comparison, brand-coloured video, batch snapshots |
 | [Library curation](Library-Curation) | Where the 67 clips come from, licensing, the broken-clip blacklist |
 | [Data pipeline](Data-Pipeline) | Step-by-step: feature extraction → embedding fit → manifest writing |
 | [API reference](API-Reference) | Every HTTP endpoint with payload shapes |
@@ -46,7 +48,7 @@ pipeline, the curation choices, or the deployment topology.
 | Storage | Static JSON + audio files committed to the repo |
 | Deployment | systemd + nginx + Let's Encrypt on Hetzner Cloud |
 
-## Live numbers (release 0.5.0)
+## Live numbers (release 0.6.0)
 
 | Metric | Value |
 |---|---|
@@ -55,7 +57,8 @@ pipeline, the curation choices, or the deployment topology.
 | Per-frame features | **22** |
 | Clip-level scalars | 2 (tempo BPM, key) |
 | 6D embedding tracks | **6** (features, PCA, t-SNE, UMAP, Tonnetz, YAMNet) |
-| Render modes | **6** (Spheres, Smoke, Bursts, Constellation, Aurora, Comet) |
+| Render modes | **8** (Spheres, Smoke, Bursts, Constellation, Aurora, Comet, Tube, Galaxy) |
+| Export formats | PNG snapshot + webm video (canvas.captureStream) |
 | Total audio assets | ~46 MB (each clip ≤ 24 MB) |
 | Total embeddings | ~70 MB (gzipped: ~18 MB) |
 | Production runtime venv | ~30 MB (no librosa / TF) |

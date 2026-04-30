@@ -7,6 +7,8 @@
 - [System architecture](System-Architecture)
 - [Visual mapping](Visual-Mapping)
 - [Render modes](Render-Modes)
+- [Recording and snapshots](Recording-And-Snapshots)
+- [Cookbook](Cookbook)
 
 ### Theory
 

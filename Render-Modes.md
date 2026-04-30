@@ -137,6 +137,58 @@ Code: [`components/AuroraTrail.tsx`](https://github.com/fsantibanezleal/CAOS_6D_
 
 **Look:** ethereal, vertical, peaceful.
 
+### Tube ribbon (released 0.6.0)
+
+A thick, camera-aligned ribbon flowing along the trail. Two
+vertices per audio frame (top + bottom of the strip) form a triangle
+strip; the ribbon's width at each frame is the size axis × the
+user's `tubeWidth` slider. The perpendicular direction is computed
+in world space from `camera.viewDir × segmentDir`, so the ribbon
+always faces the camera regardless of orbit angle — no edge-on
+disappearance.
+
+User controls:
+
+| Control | Range | Effect |
+|---|---|---|
+| Ribbon width | 0.2–3.0× | Multiplier on the size-axis-driven half-width |
+
+Code: [`components/TubeTrail.tsx`](https://github.com/fsantibanezleal/CAOS_6D_Sounds/blob/main/frontend/src/components/TubeTrail.tsx)
+(stock `meshBasicMaterial` with `vertexColors + vertexAlphas +
+DoubleSide`; index buffer pre-allocated, only the position + colour
+attribute arrays are rewritten per useFrame).
+
+**Look:** solid, sculptural, geometric. Reads the trail as one
+continuous object instead of discrete particles — pairs especially
+well with sustained tonal music and the Tonnetz embedding track.
+
+### Galaxy (released 0.6.0)
+
+A permanent star-field. Each frame seeds K static points around its
+6D-mapped centre; the points do not drift and do not fade with age.
+Every point twinkles independently via a sine of the frame index +
+per-point random phase (multiplicative brightness modulation). The
+result reads as a constellation that grows as the audio plays — the
+*whole 6D path* stays visible, not just the last few seconds.
+
+User controls:
+
+| Control | Range | Effect |
+|---|---|---|
+| Stars per frame | 1–20 | Density of each per-frame cluster |
+| Cluster radius | 0–0.4 | Spread of each cluster around its frame centre |
+| Twinkle | 0–0.8 | Amplitude of the brightness modulation |
+
+Code: [`components/GalaxyTrail.tsx`](https://github.com/fsantibanezleal/CAOS_6D_Sounds/blob/main/frontend/src/components/GalaxyTrail.tsx)
+(InstancedMesh of `numFrames × density` particles, reuses the smoke
+gaussian texture and additive ShaderMaterial).
+
+**Look:** cosmic, dense, dreamy. Different from the others because
+**Galaxy ignores the trail visibility window** — every frame from
+clip start up to the cursor remains visible. Best on long-evolving
+clips (music, ambience, speech) where the global shape of the path
+is the interesting thing.
+
 ### Comet (released 0.5.0)
 
 One bright "head" billboard at the cursor + a stretched fading
