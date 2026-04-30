@@ -93,28 +93,71 @@ bellows, woodpecker drumming).
 
 Felipe's third mode idea, 2026-04-30.
 
-## Roadmap (not yet implemented)
+### Constellation (released 0.5.0)
 
-Documented from highest- to lowest-priority based on Felipe's
-expressed preferences.
+A minimalist "graph" aesthetic. Tiny bright nodes (additive
+billboards with a soft halo, much smaller than Spheres mode)
+joined by thin glowing edges that brighten where they overlap
+(additive `lineBasicMaterial` + per-vertex RGBA). Per-node alpha
+pulses subtly via a deterministic sine of the frame index — so
+scrubbing back replays the same pulsation pattern.
 
-### Comet
+User controls (right panel):
 
-A single bright "head" billboard at the cursor with a long
-stretched glow trailing behind. The trail tail uses a single
-elongated quad whose UV is mapped to the colormap so the colour
-gradient is baked into the texture.
+| Control | Range | Effect |
+|---|---|---|
+| Node size | 0.2–2.0× | Multiplier on top of the user's `sphereMin`/`Max` mapping |
+| Edge brightness | 0–1 | Overall alpha of the connecting polyline |
 
-**Look:** streamlined, cinematic.
+Code: [`components/ConstellationTrail.tsx`](https://github.com/fsantibanezleal/CAOS_6D_Sounds/blob/main/frontend/src/components/ConstellationTrail.tsx).
+Reuses `lib/smokeMaterial.ts` (the same gaussian-textured additive
+material gives the nodes their halo).
 
-### Aurora curtains
+**Look:** minimal, schematic, glowing.
 
-Vertical ribbons rise from each frame's xy position toward +z.
-Each ribbon is a thin quad with a gradient fading to transparent
-at the top. A small per-frame lateral offset + sine wobble adds
-organic motion.
+### Aurora (released 0.5.0)
+
+Vertical curtains of light. Each frame in the visibility window
+draws a thin vertical ribbon rising upward from its 6D-mapped
+position. Custom shader fades alpha smoothly from full at the base
+to zero at the top and applies a deterministic sine sway whose
+amplitude scales with local height — base barely moves, top
+flutters. Additive blending so dense clusters of frames produce
+luminous curtains.
+
+User controls:
+
+| Control | Range | Effect |
+|---|---|---|
+| Curtain height | 0.1–3.0× | Global multiplier on the ribbon vertical length |
+| Sway | 0–0.4 | Horizontal amplitude of the sine wobble |
+
+Code: [`components/AuroraTrail.tsx`](https://github.com/fsantibanezleal/CAOS_6D_Sounds/blob/main/frontend/src/components/AuroraTrail.tsx),
+[`lib/auroraMaterial.ts`](https://github.com/fsantibanezleal/CAOS_6D_Sounds/blob/main/frontend/src/lib/auroraMaterial.ts).
 
 **Look:** ethereal, vertical, peaceful.
+
+### Comet (released 0.5.0)
+
+One bright "head" billboard at the cursor + a stretched fading
+trail of smaller billboards behind it. Two `InstancedMesh` (trail
++ head) sharing the gaussian-textured additive material from
+Smoke. The head is rendered at ``frame.size * cometHeadScale``
+(default 5×). Trail alpha decays with `pow(1 - age, cometTailDecay)`,
+so the user can crank the falloff sharper or softer.
+
+User controls:
+
+| Control | Range | Effect |
+|---|---|---|
+| Head size | 1–10× | Head glow size multiplier |
+| Tail decay | 0.5–4 | Higher = the tail dies off faster (sharper edge) |
+
+Code: [`components/CometTrail.tsx`](https://github.com/fsantibanezleal/CAOS_6D_Sounds/blob/main/frontend/src/components/CometTrail.tsx).
+
+**Look:** streamlined, cinematic, focused.
+
+## Roadmap (not yet implemented)
 
 ### Tube ribbon
 
@@ -131,13 +174,6 @@ fade) but with random alpha jitter ("twinkle"). Background is
 starfield-like.
 
 **Look:** cosmic, dense, dreamy.
-
-### Wireframe constellation
-
-Minimal: a vertex per frame, edges between consecutive frames;
-only those, no fill, glowing on a dark background.
-
-**Look:** minimalist, schematic.
 
 ### Flowfield (advanced)
 
