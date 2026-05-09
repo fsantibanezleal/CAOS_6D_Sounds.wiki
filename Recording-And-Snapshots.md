@@ -43,20 +43,47 @@ WebGL canvas. We pipe that into a `MediaRecorder` configured with:
 |---|---|
 | `fps` | 30 |
 | `videoBitsPerSecond` | 8 000 000 (8 Mbps) |
+| `audioBitsPerSecond` | 128 000 (128 kbps, only when audio is muxed) |
 | `mimeType` | first supported of `video/webm;codecs=vp9`, `video/webm;codecs=vp8`, `video/webm`, `video/mp4` |
 
 Each `dataavailable` chunk is collected; on `stop()` we concat into a
 `Blob` and trigger a download (`auralis-YYYYMMDD-HHMMSS.webm`).
 
-### State machine
+### Including audio
+
+By default the recording **includes the playing audio track** (the same
+clip you hear through the speakers). The **Include audio** checkbox
+above the **Record video** button toggles it on/off; the choice is
+persisted in `localStorage` so it survives reloads.
+
+When audio is on, `audioBus.getRecordingStream()` lazily creates a
+`MediaStreamAudioDestinationNode` from the shared `AudioContext`,
+connects the existing `MediaElementAudioSourceNode` to it, and returns
+the resulting stream. Because a Web Audio source can drive multiple
+destinations in parallel, feeding the recorder does **not** silence
+the speakers — the `source → analyser → ctx.destination` graph keeps
+working untouched.
+
+The audio + video tracks are then combined into one `MediaStream`
+(`new MediaStream([videoTrack, audioTrack])`) and handed to
+`MediaRecorder`, which muxes them into the same webm container.
+
+When audio is off, the recording is video-only — same as before this
+checkbox existed.
+
+### State machine and safety caps
 
 ```
   idle  ─click──▶ recording ─click──▶ finalising ──auto──▶ idle
                        │
-                       └─auto stop after 60 s ──▶ finalising
+                       ├─ 20 min wall clock ──▶ finalising
+                       └─ 500 MB chunks      ──▶ finalising  (size_cap)
 ```
 
-The 60 s safety cap prevents accidentally infinite recordings.
+Two independent caps stop a forgotten recording from exhausting the
+browser's memory: a wall-clock timer and a hard cap on cumulative chunk
+bytes. Whichever fires first triggers a clean `recorder.stop()`, the
+captured-so-far blob is downloaded, and the UI returns to `idle`.
 
 ### Browser support
 
@@ -76,9 +103,15 @@ fall back to the still-image Snapshot button silently.
 - **Best content**: clips with clear motion (chirps, music, speeches)
   in **Smoke** or **Comet** mode produce striking videos that read
   well at any size.
-- **Audio is not included** in the recording (it's a canvas-only
-  capture). To get audio + video, record your screen with OS-level
-  tooling (Windows Game Bar, macOS QuickTime, Linux OBS).
+- **Audio**: on by default. Press **Play** before **Record** so the
+  AudioContext is in `running` state and actual samples flow into the
+  recording (a paused clip records silence, which is correct but
+  rarely what you want). For a clean video-only export, untick
+  **Include audio**.
+- **Licensing**: a few clips are CC-BY-NC-SA. If you record one of
+  those and want to redistribute commercially, switch the **License**
+  filter to *Permissive* or *Public domain only* in the library
+  toolbar first, or strip the audio with the checkbox.
 - **Stable framerate**: recording quality depends on your CPU/GPU
   keeping the WebGL render loop at 30 fps. Close other heavy tabs
   before a long capture.
@@ -93,9 +126,6 @@ fall back to the still-image Snapshot button silently.
 - **Serverless WebM → MP4 transcode** — a small Cloudflare Worker
   could convert webm to mp4 on demand. Skipped because Safari now
   supports webm natively in many environments.
-- **Record audio too** — combine `audioContext.createMediaStreamDestination()`
-  with the canvas stream. Adds complexity (browser autoplay rules)
-  and a real OS-level screen recorder is just as good.
 
 ## See also
 
