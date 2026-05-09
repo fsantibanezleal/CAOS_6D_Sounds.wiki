@@ -63,6 +63,13 @@ Re-running it is safe but not normally needed. It:
 8. installs the hardened HTTPS vhost
 9. runs smoke checks against `/health`
 
+> **First-time only**: step 7 needs `MAINTAINER_EMAIL` exported in the
+> shell so Let's Encrypt has an address for renewal/expiry notices, e.g.
+> `MAINTAINER_EMAIL=you@example.com bash deploy/setup.sh`. The script
+> aborts early with a clear error if the variable is missing, but only
+> when there's no cert yet — subsequent runs skip the certbot block
+> entirely and don't require the variable.
+
 ## Standard redeploy (after merging to `main`)
 
 The deploy is one ssh + one bash invocation:

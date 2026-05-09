@@ -59,6 +59,12 @@ The script:
 2. Streams the file with a 24 MB cap; rejects anything bigger.
 3. Writes the sidecar `<id>.meta.json` with full metadata.
 
+> **Wikimedia User-Agent**: the request header carries the repo URL by
+> default (Wikimedia accepts that as a contact channel via GitHub
+> issues). Export `AURALIS_MAINTAINER_EMAIL=you@example.com` before
+> running the script if you want a personal address attached so they
+> can page you directly.
+
 ### Per-clip licensing
 
 Every clip's license sits in the sidecar `meta.json` next to it AND
