@@ -48,11 +48,11 @@ pipeline, the curation choices, or the deployment topology.
 | Storage | Static JSON + audio files committed to the repo |
 | Deployment | systemd + nginx + Let's Encrypt on Hetzner Cloud |
 
-## Live numbers (release 0.11.0)
+## Live numbers (release 0.12.0)
 
 | Metric | Value |
 |---|---|
-| Audio clips bundled | **87** |
+| Audio clips bundled | **102** |
 | Categories | **11** (synthetic, birds, mammals, amphibians/reptiles, insects, nature, speeches, music, space, mechanical, underwater) with named subcategories |
 | Per-frame features | **27** |
 | Clip-level scalars | 2 (tempo BPM, key) |
