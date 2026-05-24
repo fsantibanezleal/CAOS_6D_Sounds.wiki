@@ -59,7 +59,7 @@ and offsets in view space by the quad's local xy). The full
 67-clip corpus comfortably runs at 60 fps with ~50 K particles
 in a single instanced draw call.
 
-**Look:** diffuse, fluid, painterly. Felipe's idea, 2026-04-30.
+**Look:** diffuse, fluid, painterly.
 
 ### Bursts (released 0.4.2)
 
@@ -90,8 +90,6 @@ Code:
 **Look:** energetic, explosive, animated. Pairs especially well
 with percussive clips (cricket chirps, drum kicks, alligator
 bellows, woodpecker drumming).
-
-Felipe's third mode idea, 2026-04-30.
 
 ### Constellation (released 0.5.0)
 

@@ -235,8 +235,7 @@ Total: ~5 min without CREPE/YAMNet, ~25 min with everything.
 
 ## Known issues
 
-See [`wip/auralis/known-issues.md` in CAOS_MANAGE](https://github.com/fsantibanezleal/CAOS_MANAGE/blob/main/wip/auralis/known-issues.md)
-for the live list. Recurring offenders:
+Recurring offenders:
 
 * **libsndfile STATUS_STACK_OVERFLOW** on certain Wikimedia OGG
   encodings (Skeleton v4.0 container, Theora video, 11025 Hz Vorbis).

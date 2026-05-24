@@ -1,20 +1,21 @@
 # System architecture
 
 Auralis has three layers, deliberately simple. Heavy work happens
-**once, offline**, on Felipe's workstation. Production only ships the
-resulting JSON + audio + a small static SPA.
+**once, offline**, on the developer workstation. Production only ships
+the resulting JSON + audio + a small static SPA.
 
 ## Big picture
 
 ```
-TU PC (Windows)                          VPS Hetzner (auralis.fasl-work.com)
-═════════════════                        ═══════════════════════════════════
+Developer workstation                    Small VPS (any provider)
+═══════════════════════                  ═══════════════════════════════════
 .venv-pipeline (~3 GB):                  .venv (~30 MB):
   - tensorflow (350 MB)                    - fastapi
   - crepe + model weights (134 MB)         - uvicorn
   - umap-learn, librosa, scikit-learn      - pydantic / pydantic-settings
   - tensorflow-hub                         - orjson
-                                           (no librosa, no TF)
+  - (optional) torch + transformers        (no librosa, no TF)
+    + laion/clap weights (~1.3 GB)
 
   ↓ runs ingest.py (5–30 min)
   ↓ produces:
@@ -58,9 +59,9 @@ Stages (`ingest.py`):
    - `data/embeddings/<id>.json` — one per clip with all 6 tracks +
      raw scalars
 
-Total time on Felipe's workstation: ~5 min without CREPE/YAMNet,
-~25 min with them. **Result is committed to the repo as static
-files.**
+Total time on a modern dev workstation: ~5 min without CREPE/YAMNet,
+~25 min with them, ~45 min with CLAP added. **Result is committed to
+the repo as static files.**
 
 See also: [Data pipeline](Data-Pipeline) for the run/recovery
 runbook.

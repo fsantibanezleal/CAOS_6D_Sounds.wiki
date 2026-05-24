@@ -35,7 +35,7 @@ pipeline, the curation choices, or the deployment topology.
 | [Data pipeline](Data-Pipeline) | Step-by-step: feature extraction → embedding fit → manifest writing |
 | [API reference](API-Reference) | Every HTTP endpoint with payload shapes |
 | [Local development](Local-Development) | Setting up the stack on macOS / Linux / Windows |
-| [Deployment](Deployment) | The Hetzner VPS topology, systemd unit, nginx vhost, deploy scripts |
+| [Deployment](Deployment) | Deploy pattern (systemd + nginx + Let's Encrypt) — generic, fork-friendly |
 | [References](References) | Bibliography — every paper cited in the codebase |
 
 ## At a glance
@@ -46,7 +46,7 @@ pipeline, the curation choices, or the deployment topology.
 | Frontend | TypeScript · React 18 · Vite · `@react-three/fiber` · zustand · react-i18next |
 | Data pipeline (offline) | Python · librosa · scikit-learn · umap-learn · soundfile · (optional) crepe + tensorflow-hub |
 | Storage | Static JSON + audio files committed to the repo |
-| Deployment | systemd + nginx + Let's Encrypt on Hetzner Cloud |
+| Deployment | systemd + nginx + Let's Encrypt on a small VPS |
 
 ## Live numbers (release 0.12.0)
 
@@ -67,11 +67,11 @@ pipeline, the curation choices, or the deployment topology.
 
 ## Idea origin
 
-The visual idea is Felipe's: pick any 6D vector from a sound clip, map
-4 of its components to X / Y / Z + color, drive the sphere size with a
-fifth, and use the sixth as time so past frames trail behind. The
-embedding methods (PCA / t-SNE / UMAP / Tonnetz / YAMNet / CLAP) are
-how we *get* a meaningful 6D vector for each frame — see
+The visual idea: pick any 6D vector from a sound clip, map 4 of its
+components to X / Y / Z + color, drive the sphere size with a fifth,
+and use the sixth as time so past frames trail behind. The embedding
+methods (PCA / t-SNE / UMAP / Tonnetz / YAMNet / CLAP) are how we
+*get* a meaningful 6D vector for each frame — see
 [Embedding methods](Embedding-Methods).
 
 ## License
