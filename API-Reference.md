@@ -38,7 +38,7 @@ Top-level catalog.
     "pitch_confidence", "chroma_dominant", "harmonic_ratio",
     "tempo_proxy", "onset_strength", "onset_density"
   ],
-  "embedding_methods": ["pca", "tsne", "umap", "tonnetz", "yamnet"],
+  "embedding_methods": ["pca", "tsne", "umap", "tonnetz", "yamnet", "clap"],
   "categories": [
     {
       "id": "birds",
@@ -133,7 +133,8 @@ Per-frame 6D vectors for all tracks of one clip.
       ],
       "values": [...]
     },
-    { "name": "yamnet", ... }
+    { "name": "yamnet", ... },
+    { "name": "clap",   ... }
   ],
   "raw": {
     "rms": [0.11, 0.12, ...],
@@ -152,6 +153,19 @@ Per-frame 6D vectors for all tracks of one clip.
 All `tracks[].values` are min-max normalized to `[0, 1]` per axis.
 The `raw` block carries un-normalized scalars in their physical
 units (Hz, dB, etc.) for the live-features readout panel.
+
+The list of present tracks depends on what the offline data pipeline
+produced when the dataset was generated:
+
+- `features`, `pca`, `tsne`, `umap`, `tonnetz` — always present
+  (they only need numpy / scikit-learn / umap-learn, all in
+  the base pipeline venv)
+- `yamnet` — present when `tensorflow` + `tensorflow_hub` are
+  available and the YAMNet model loads cleanly
+- `clap` — present when `transformers` + `torch` + the
+  `laion/clap-htsat-unfused` weights are available
+
+The frontend's track selector hides missing tracks gracefully.
 
 ## `GET /audio/{id}`
 

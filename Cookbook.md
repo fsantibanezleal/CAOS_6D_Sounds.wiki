@@ -13,10 +13,16 @@ here — every recipe is a direct sequence of clicks / keys.
 Then experiment from there:
 
 - Cycle the **render mode** (right panel, top): Spheres → Smoke →
-  Bursts → Constellation → Aurora → Comet → Tube → Galaxy. Each
-  reads the same data differently.
+  Bursts → Constellation → Aurora → Comet → Tube → Galaxy →
+  Flowfield → Light-painting. Each reads the same data differently.
 - Cycle the **embedding track** (right panel, second section):
-  Features → PCA → t-SNE → UMAP → Tonnetz → YAMNet.
+  Features → PCA → t-SNE → UMAP → Tonnetz → YAMNet (→ CLAP if your
+  data was ingested with the optional CLAP pass).
+- Try the new **Speed slider** + **Preserve pitch** toggle in the
+  bottom-right of the panel. Slowing the audio to ~0.5× lets you
+  see exactly which segment of the trail corresponds to which
+  sound; the trajectory itself stays driven by the canonical
+  embedding so the visual is unchanged.
 
 ## Find the cleanest cluster separation
 
@@ -162,6 +168,48 @@ Goal: only see clips tagged "songbird" + "domestic".
 
 The tag filter composes with the existing License + Max-duration
 filters and the search box.
+
+## Make a "long-exposure" still with Light-painting
+
+Goal: a single static image of a clip's complete trajectory, the
+way a slow-shutter photograph freezes a moving light.
+
+1. Pick a music or speech clip — anything with sustained motion
+   (`music-vivaldi-spring-allegro`, `speech-armstrong-step`).
+2. Switch render mode to **Light-painting**. Older frames stay
+   bright (unlike Comet / Smoke which fade), so the whole path
+   accumulates as one streak. Loops become extra-bright via the
+   additive blend.
+3. Play the clip end-to-end at normal speed.
+4. Once the playhead reaches the end, press **Snapshot** — you
+   get a PNG of the full path.
+
+For a video, combine with **Record video** and let the recording
+run from start of clip to end. The streak will fill in
+progressively as the audio advances — better for showing
+*construction* of the path than for showing the finished shape.
+
+## Slow a clip down without dropping pitch
+
+Goal: scrub through a fast section in slow motion to see which
+frame of the trail corresponds to which sound.
+
+1. Pick a clip with rapid changes — `bird-house-sparrow` works,
+   `mechanical-typewriter` is even better.
+2. In the right panel, find the **Speed** slider just above the
+   *Reset camera* button. Drag it to ~0.4×.
+3. Confirm the **Preserve pitch** checkbox is on (default).
+4. Play. The audio is now slowed but pitched-correct (browser
+   phase-vocodes), and the trajectory on screen advances at the
+   same audio rate — so you can clearly hear and see what each
+   bend in the path corresponds to.
+5. Double-click the slider to reset to 1.0× when done.
+
+Uncheck **Preserve pitch** for the tape-machine effect (slow
+audio = lower pitch). Useful for demonstrating how the
+embedding *isn't* fooled by pitch shift — the YAMNet / CLAP
+trajectory of a slowed-down clip lands at a very different
+place in the 6D space than the original.
 
 ## Reset everything to a clean slate
 

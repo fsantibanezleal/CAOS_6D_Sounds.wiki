@@ -249,14 +249,37 @@ because the particles move *between* frames rather than disperse
 *around* a frame — Flowfield emphasises the *path* of the audio,
 Smoke emphasises each *position*.
 
+### Light-painting (released 0.8.0)
+
+**One continuous bright streak that traces the entire trajectory
+visited so far.** Unlike the other trail modes (which fade older
+frames), light-painting accumulates: every visited frame stays
+fully bright, the way a slow-shutter long-exposure photograph of
+a moving light source freezes its path. The line is drawn with
+additive blending so where the trajectory loops back over
+itself, the streak gets brighter — visually encoding repetition
+density.
+
+**Look:** clean, archival, photograph-like. The strongest mode
+for *static stills* (snapshots of a finished trail), where Comet
+or Smoke read better in motion. Pair it with snapshot capture
+for posters / one-frame social cards.
+
+Implementation: one `THREE.Line` with `LineBasicMaterial`,
+per-vertex colour driven by the same colormap as the spheres, and
+`vertexColors + transparent + depthWrite=false` so segments stack
+additively without z-fighting. The visible window covers every
+frame from start to the playhead, not the trailing N seconds —
+that's the whole point of the "long exposure" look.
+
 ## Roadmap
 
-The roadmap is empty for the first time since 0.4 — all 9 modes
-the original design called for are shipped. Future work would
-likely focus on **non-trail modes** (e.g. spectrogram-driven 3D
-heatmaps) or on **interactive** modes (drag a slice plane through
-the cloud, click a frame to anchor a still snapshot). Not on the
-schedule today.
+The roadmap is empty for the first time since 0.4 — all **10
+modes** the original design called for are shipped. Future work
+would likely focus on **non-trail modes** (e.g. spectrogram-driven
+3D heatmaps) or on **interactive** modes (drag a slice plane
+through the cloud, click a frame to anchor a still snapshot). Not
+on the schedule today.
 
 ## Architecture for adding a new mode
 

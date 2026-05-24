@@ -25,9 +25,9 @@ pipeline, the curation choices, or the deployment topology.
 |---|---|
 | [System architecture](System-Architecture) | The three layers (offline pipeline, FastAPI backend, React/R3F frontend) with diagrams |
 | [Audio features](Audio-Features) | All 22 per-frame features + 2 clip-level scalars, with formulas and intuition |
-| [Embedding methods](Embedding-Methods) | PCA, t-SNE, UMAP, Tonnetz, YAMNet — what each produces and when to pick which |
+| [Embedding methods](Embedding-Methods) | PCA, t-SNE, UMAP, Tonnetz, YAMNet, CLAP — what each produces and when to pick which |
 | [Tonnetz explained](Tonnetz-Explained) | Deep dive on the tonal-centroid space (Harte et al. 2006) — the only natively-6D embedding |
-| [Render modes](Render-Modes) | All 8 modes: Spheres, Smoke, Bursts, Constellation, Aurora, Comet (default), Tube, Galaxy + roadmap |
+| [Render modes](Render-Modes) | All 10 modes: Spheres, Smoke, Bursts, Constellation, Aurora, Comet (default), Tube, Galaxy, Flowfield, Light-painting + roadmap |
 | [Visual mapping](Visual-Mapping) | How the user picks which dimension drives X/Y/Z/color/size, axis ranges, colormaps |
 | [Recording and snapshots](Recording-And-Snapshots) | PNG snapshot + webm video recording from the canvas |
 | [Cookbook](Cookbook) | Practical workflows: pretty starter, comparison, brand-coloured video, batch snapshots |
@@ -48,29 +48,30 @@ pipeline, the curation choices, or the deployment topology.
 | Storage | Static JSON + audio files committed to the repo |
 | Deployment | systemd + nginx + Let's Encrypt on Hetzner Cloud |
 
-## Live numbers (release 0.7.2)
+## Live numbers (release 0.11.0)
 
 | Metric | Value |
 |---|---|
-| Audio clips bundled | **82** |
-| Categories | **10** (synthetic, birds, mammals, amphibians/reptiles, insects, nature, speeches, music, space, mechanical) with named subcategories |
+| Audio clips bundled | **87** |
+| Categories | **11** (synthetic, birds, mammals, amphibians/reptiles, insects, nature, speeches, music, space, mechanical, underwater) with named subcategories |
 | Per-frame features | **27** |
 | Clip-level scalars | 2 (tempo BPM, key) |
-| 6D embedding tracks | **6** (features, PCA, t-SNE, UMAP, Tonnetz, YAMNet) |
-| Render modes | **9** (Spheres, Smoke, Bursts, Constellation, Aurora, Comet, Tube, Galaxy, Flowfield) |
+| 6D embedding tracks | **7** (features, PCA, t-SNE, UMAP, Tonnetz, YAMNet, CLAP — last two are optional in the offline pipeline) |
+| Render modes | **10** (Spheres, Smoke, Bursts, Constellation, Aurora, Comet, Tube, Galaxy, Flowfield, Light-painting) |
+| Interactive controls | Playback speed slider (0.25×..4×) + preserve-pitch toggle (release 0.11.0) |
 | Export formats | PNG snapshot + webm video (canvas.captureStream, optional audio mux) |
-| Total audio assets | ~46 MB (each clip ≤ 24 MB) |
-| Total embeddings | ~70 MB (gzipped: ~18 MB) |
-| Production runtime venv | ~30 MB (no librosa / TF) |
-| Bundle on the wire (gzipped) | ~340 KB across 6 chunks (App ~14 KB, Three.js ~192 KB) |
+| Total audio assets | ~50 MB (each clip ≤ 24 MB) |
+| Total embeddings | ~75 MB (gzipped: ~20 MB) |
+| Production runtime venv | ~30 MB (no librosa / TF in production — pipeline runs on dev workstation) |
+| Bundle on the wire (gzipped) | ~360 KB across 7 chunks (App ~28 KB gzipped, Three.js ~208 KB gzipped, i18n ~18 KB gzipped) |
 
 ## Idea origin
 
 The visual idea is Felipe's: pick any 6D vector from a sound clip, map
 4 of its components to X / Y / Z + color, drive the sphere size with a
 fifth, and use the sixth as time so past frames trail behind. The
-embedding methods (PCA / t-SNE / UMAP / Tonnetz / YAMNet) are how we
-*get* a meaningful 6D vector for each frame — see
+embedding methods (PCA / t-SNE / UMAP / Tonnetz / YAMNet / CLAP) are
+how we *get* a meaningful 6D vector for each frame — see
 [Embedding methods](Embedding-Methods).
 
 ## License

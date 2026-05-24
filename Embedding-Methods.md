@@ -187,6 +187,51 @@ dynamics; heavy dependency (TF + Hub) on the pipeline side.
 near speech in YAMNet space?"). Gets dramatically better cluster
 separation than MFCC-based methods.
 
+## 7. `clap` — Contrastive Language-Audio Pretraining
+
+Wu et al. (2023), `laion/clap-htsat-unfused`. CLAP is trained jointly
+on audio + text such that a clip and its caption land near each other
+in a shared 512-D embedding space. The audio side is a HTSAT
+transformer encoder; the text side is a RoBERTa-style encoder. Both
+produce vectors that live in the same metric space.
+
+For the visualization we use only the **audio** side:
+
+1. Resample each clip to 48 kHz mono (CLAP's required input rate).
+2. Feed through the audio encoder, getting one 512-D vector per
+   ~1 s window.
+3. Broadcast each window's vector to every project hop (50 ms)
+   within that window.
+4. Across the corpus, fit a 6-component PCA on
+   `(total_frames, 512)`.
+5. Per-clip split + min-max normalize like the other tracks.
+
+Phase 2 (not yet shipped) would expose the **text** side via a
+`type-to-6D-point` UI: the user enters a natural-language prompt
+("rolling thunder", "metallic clink", "high-pitched whistle"), the
+text encoder maps it to 512-D, that vector gets projected through
+the same fitted PCA, and the result is a single highlighted point
+inside the 6D space. The user sees how each clip's trajectory
+relates to that semantic anchor.
+
+CLAP is an **optional** pipeline dependency (transformers + torch +
+~600 MB model weights). When the deps are not installed
+`try_clap()` returns None and the track is silently skipped — same
+graceful-fallback pattern as YAMNet. The current production
+deployment does NOT bundle the CLAP track because torch + the model
+weights would balloon the production venv from ~30 MB to ~1.4 GB.
+CLAP runs only during the offline data pipeline on the
+developer workstation.
+
+**Strengths:** semantically rich, allows text-to-audio projection
+queries when phase 2 lands.
+**Weaknesses:** heavy dependencies, 1 s temporal granularity
+(coarser than YAMNet's 480 ms), opaque (unlike PCA there's no
+direct musical interpretation of the axes).
+
+**Best for:** text-anchored exploration once phase 2 ships;
+otherwise behaves like a "richer YAMNet" for category separation.
+
 ## How to choose
 
 | You want to... | Pick |
@@ -197,6 +242,7 @@ separation than MFCC-based methods.
 | ...balance global + local structure, fast | `umap` |
 | ...visualise harmonic / chord movement on music | `tonnetz` |
 | ...compare *categories* (speech vs music vs animal) | `yamnet` |
+| ...explore via text prompts (when phase 2 ships) | `clap` |
 
 The same clip looks different in each; switching between them in the
 control panel is the most informative thing to do when first
@@ -211,6 +257,8 @@ exploring a new clip.
   inside `extract_clip()`.
 - YAMNet integration:
   [`data-pipeline/yamnet_embeddings.py`](https://github.com/fsantibanezleal/CAOS_6D_Sounds/blob/main/data-pipeline/yamnet_embeddings.py).
+- CLAP integration:
+  [`data-pipeline/clap_embeddings.py`](https://github.com/fsantibanezleal/CAOS_6D_Sounds/blob/main/data-pipeline/clap_embeddings.py).
 - Manifest assembly + per-clip JSON writer:
   [`data-pipeline/build_manifest.py`](https://github.com/fsantibanezleal/CAOS_6D_Sounds/blob/main/data-pipeline/build_manifest.py).
 
