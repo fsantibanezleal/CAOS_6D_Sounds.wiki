@@ -78,16 +78,18 @@ CAOS_6D_Sounds/
 │   └── package.json
 ├── data-pipeline/       # offline feature + embedding generation
 │   ├── extract_features.py
-│   ├── compute_embeddings.py
+│   ├── compute_embeddings.py     # PCA / t-SNE / UMAP + projection-persist helpers
 │   ├── synthetic_seeds.py
-│   ├── curated_downloads.py
+│   ├── curated_downloads.py      # incl. ffmpeg transcoding for OGG/FLAC
 │   ├── yamnet_embeddings.py
+│   ├── clap_embeddings.py        # optional CLAP audio + text encoders
 │   ├── build_manifest.py
 │   ├── wm_search.py
 │   └── ingest.py
 ├── data/
-│   ├── sounds/<category>/<id>.{ogg,oga}
+│   ├── sounds/<category>/<id>.{ogg,oga,mp3,...}
 │   ├── embeddings/<id>.json
+│   ├── projections/<method>.json # PCA mean + components + ranges (#48 prep)
 │   └── manifest.json
 ├── deploy/              # systemd unit + nginx vhost + setup.sh + update.sh
 ├── scripts/             # local.ps1 + local.sh
@@ -101,20 +103,49 @@ CAOS_6D_Sounds/
 
 ## Running tests
 
+### Backend (Python)
+
 ```bash
 PYTHONPATH=. .venv/bin/pytest tests/ -q
-# or
+# or, Windows / PowerShell
 PYTHONPATH=. .venv\Scripts\python.exe -m pytest tests\ -q
 ```
 
-Smoke tests cover:
+The suite ships with 22 tests across two modules:
 
-- `/health` returns `ok`
-- `/api/library` returns at least one clip + the embedding methods list
-- `/api/clip/{id}` and `/api/clip/{id}/embedding` resolve for the
-  first manifest clip
-- All track values are 6D and lie in `[0, 1]`
-- Audio download has the expected `audio/ogg` content type
+**`tests/test_smoke.py`** — 5 happy-path tests that boot the FastAPI
+app and hit every public endpoint. Verify `/health`, `/api/library`,
+`/api/clip/{id}`, `/api/clip/{id}/embedding`, and `/audio/{id}` work
+for the first manifest clip.
+
+**`tests/test_endpoints.py`** — 11 negative-path + invariant tests:
+404 on unknown ids, every track agrees on `num_frames`, every
+declared embedding method appears in each clip's payload, audio
+content-type matches extension, unique clip ids in the catalog, no
+empty titles in either locale, projection-model JSON schema check.
+
+**`tests/test_pipeline_helpers.py`** — 6 tests for the data-pipeline
+helpers (PCA persist + ffmpeg transcoding detection). Skipped in the
+lean backend venv (no numpy / scikit-learn there); run them with
+the pipeline venv:
+
+```bash
+.venv-pipeline\Scripts\python.exe -m pytest tests\test_pipeline_helpers.py -v
+```
+
+### Frontend (TypeScript)
+
+```bash
+cd frontend
+pnpm test            # vitest run, watches not — for CI / one-shot
+pnpm test:watch      # for development
+```
+
+Currently covers the foundational `lib/` helpers:
+- `frameMap.test.ts` — 11 tests on `buildFrameMap` + `computeWindow`
+  (axis mapping, defensive NaN-prevention, trail-window math)
+- `urlState.test.ts` — 23 tests on the shareable-URL codec (round
+  trip, validation hardening, render-mode whitelist parity)
 
 ## Frontend type-check + production build
 
@@ -165,7 +196,8 @@ HMR-update the SPA in the browser.
 
 If you want to regenerate `data/manifest.json` and the per-clip
 embedding JSONs locally, you need a separate venv with the heavy
-ML deps:
+ML deps (numpy, scikit-learn, librosa, umap-learn, and the optional
+deep encoders).
 
 ```powershell
 python -m venv .venv-pipeline
@@ -173,9 +205,13 @@ python -m venv .venv-pipeline
 pip install --upgrade 'setuptools<81'
 pip install -r data-pipeline\requirements.txt
 
-# Optional deep models (~600 MB more)
+# Optional deep models (heavy):
+#   tensorflow + tensorflow-hub ~~ 400 MB  → enables YAMNet track
+#   torch + transformers + clap weights ~~ 1.4 GB → enables CLAP track
+#   crepe ~~ 134 MB                       → more accurate pitch detection
 pip install --no-build-isolation --no-deps crepe
 pip install hmmlearn tensorflow tensorflow-hub
+pip install torch transformers --index-url https://download.pytorch.org/whl/cpu
 ```
 
 Then:
@@ -183,6 +219,11 @@ Then:
 ```powershell
 .\scripts\local.ps1 ingest
 ```
+
+YAMNet and CLAP are detected at runtime — if the deps are missing or
+the model can't be loaded, the corresponding track is skipped
+silently and the manifest's `embedding_methods` reports only what
+was produced.
 
 See [Data pipeline](Data-Pipeline) for the full runbook.
 
