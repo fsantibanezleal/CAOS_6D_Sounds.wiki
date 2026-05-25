@@ -48,7 +48,7 @@ pipeline, the curation choices, or the deployment topology.
 | Storage | Static JSON + audio files committed to the repo |
 | Deployment | systemd + nginx + Let's Encrypt on a small VPS |
 
-## Live numbers (release 0.12.0)
+## Live numbers (release 0.14.0)
 
 | Metric | Value |
 |---|---|
@@ -56,7 +56,7 @@ pipeline, the curation choices, or the deployment topology.
 | Categories | **11** (synthetic, birds, mammals, amphibians/reptiles, insects, nature, speeches, music, space, mechanical, underwater) with named subcategories |
 | Per-frame features | **27** |
 | Clip-level scalars | 2 (tempo BPM, key) |
-| 6D embedding tracks | **7** (features, PCA, t-SNE, UMAP, Tonnetz, YAMNet, CLAP — last two are optional in the offline pipeline) |
+| 6D embedding tracks | **7** (features, PCA, t-SNE, UMAP, Tonnetz, YAMNet, CLAP) — all seven are computed by the offline pipeline and served on every clip |
 | Render modes | **10** (Spheres, Smoke, Bursts, Constellation, Aurora, Comet, Tube, Galaxy, Flowfield, Light-painting) |
 | Interactive controls | Playback speed slider (0.25×..4×) + preserve-pitch toggle (release 0.11.0) |
 | Export formats | PNG snapshot + webm video (canvas.captureStream, optional audio mux) |
